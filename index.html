@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abai Secondary School №31 - Excellence in Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a3a5c;
+            --secondary-blue: #2c5f8d;
+            --accent-gold: #d4af37;
+            --light-cream: #faf8f5;
+            --dark-text: #1e1e1e;
+            --light-text: #6b7280;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #1a3a5c 0%, #2c5f8d 100%);
+            --gradient-2: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            --shadow-sm: 0 2px 8px rgba(26, 58, 92, 0.08);
+            --shadow-md: 0 4px 20px rgba(26, 58, 92, 0.12);
+            --shadow-lg: 0 10px 40px rgba(26, 58, 92, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .school-name {
+            font-family: 'Crimson Pro', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            line-height: 1.3;
+        }
+
+        .school-name span {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-1);
+            color: var(--white);
+            padding: 6rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 50 Q 25 30, 50 50 T 100 50" stroke="rgba(255,255,255,0.03)" stroke-width="2" fill="none"/></svg>');
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: block;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 0.8s ease-out 0.4s both;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .about-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .about-text h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .mission-card, .vision-card {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .mission-card h4, .vision-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-family: 'Crimson Pro', serif;
+            font-weight: 700;
+        }
+
+        .mission-card p, .vision-card p {
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .goals-list {
+            background: var(--light-cream);
+            padding: 3rem;
+            border-radius: 16px;
+            margin-top: 3rem;
+        }
+
+        .goals-list h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .goals-list ul {
+            list-style: none;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .goals-list li {
+            padding-left: 2.5rem;
+            position: relative;
+            color: var(--dark-text);
+            line-height: 1.8;
+        }
+
+        .goals-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Subjects Section */
+        #subjects {
+            background: var(--light-cream);
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .subject-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .subject-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--light-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .subject-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .subject-card h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Teachers Section */
+        #teachers {
+            background: var(--white);
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .teacher-card {
+            background: var(--light-cream);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .teacher-photo {
+            width: 100%;
+            height: 350px;
+            background: var(--light-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .teacher-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .teacher-info {
+            padding: 1.5rem;
+        }
+
+        .teacher-info h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .teacher-info p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        /* Admissions Section */
+        #admissions {
+            background: var(--light-cream);
+        }
+
+        .admissions-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            margin-top: 3rem;
+        }
+
+        .admission-step {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px solid var(--light-cream);
+        }
+
+        .admission-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .admission-step h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-2);
+            color: var(--white);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .admission-step ul {
+            list-style: none;
+            padding-left: 3rem;
+            margin-top: 1rem;
+        }
+
+        .admission-step li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+            line-height: 1.8;
+        }
+
+        .admission-step li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 20px;
+            margin: 0 3rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/></svg>');
+            opacity: 0.3;
+        }
+
+        .contact-content {
+            padding: 5rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-text p {
+            opacity: 0.9;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .contact-map {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent-gold);
+        }
+
+        /* Decorative Elements */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            right: -100px;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            left: -100px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .loading {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="logo.png" alt="Abai School Logo">
+                </div>
+                <div class="school-name">
+                    Abai Secondary School<br>
+                    <span>№31</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#subjects">Subjects</a></li>
+                <li><a href="#teachers">Teachers</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Excellence in Education & Character</h1>
+                <p class="subtitle">Nurturing minds, building futures, and inspiring excellence through the wisdom of Abai and modern educational innovation.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2,103</span>
+                        <span class="stat-label">Students</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">168</span>
+                        <span class="stat-label">Teachers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">87</span>
+                        <span class="stat-label">Classes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                    <img src="mektep sureti.jpeg" alt="Abai Secondary School Building">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Information -->
+    <section style="background: var(--white); padding: 4rem 3rem;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--accent-gold);">
+                    <h4 style="color: var(--primary-blue); font-family: 'Crimson Pro', serif; font-size: 1.3rem; margin-bottom: 1rem;">📧 Contact</h4>
+                    <p style="color: var(--light-text); margin-bottom: 0.5rem;"><strong>Email:</strong> <a href="mailto:n31_abai_int@mail.ru" style="color: var(--secondary-blue); text-decoration: none;">n31_abai_int@mail.ru</a></p>
+                    <p style="color: var(--light-text);"><strong>Phone:</strong> +7 725 337 6414</p>
+                </div>
+                <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--secondary-blue);">
+                    <h4 style="color: var(--primary-blue); font-family: 'Crimson Pro', serif; font-size: 1.3rem; margin-bottom: 1rem;">🏫 Facilities</h4>
+                    <p style="color: var(--light-text); margin-bottom: 0.5rem;"><strong>Building:</strong> 3 floors, 780 capacity</p>
+                    <p style="color: var(--light-text);"><strong>Cafeteria:</strong> 100 seats</p>
+                </div>
+                <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--accent-gold);">
+                    <h4 style="color: var(--primary-blue); font-family: 'Crimson Pro', serif; font-size: 1.3rem; margin-bottom: 1rem;">🔬 Labs</h4>
+                    <p style="color: var(--light-text); margin-bottom: 0.5rem;">Chemistry, Physics & STEM</p>
+                    <p style="color: var(--light-text);"><strong>Security:</strong> 46 cameras</p>
+                </div>
+                <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--secondary-blue);">
+                    <h4 style="color: var(--primary-blue); font-family: 'Crimson Pro', serif; font-size: 1.3rem; margin-bottom: 1rem;">📍 Location</h4>
+                    <p style="color: var(--light-text);">"Bekzat" microdistrict<br>Abai Street №159<br>Turkestan City</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header">
+            <span class="section-tag">ABOUT US</span>
+            <h2 class="section-title">Our Story & Values</h2>
+            <p class="section-description">Building a foundation of excellence, character, and innovation for every student</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="about-image-placeholder">
+                    <img src="abai uzhymy.jpg" alt="School Staff">
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>🏫 About Us</h3>
+                <p>Abai Secondary School №31 is a modern educational institution that combines education and moral upbringing, creating conditions for the intellectual, spiritual, and personal development of each student. In its work, the school is guided by national values, the moral heritage of Abai, and modern educational requirements.</p>
+                <p>Our school focuses on improving the quality of education, developing students' creative abilities, and forming responsible individuals who can find their place in life. Innovative technologies, modern teaching methods, and a student-centered learning approach are actively used in the educational process.</p>
+            </div>
+        </div>
+
+        <div class="mission-vision">
+            <div class="mission-card">
+                <h4>🎯 Our Mission</h4>
+                <p>To provide every student with quality education and meaningful upbringing, nurturing individuals who embody national values, think progressively, are competitive, and take responsibility.</p>
+            </div>
+            <div class="vision-card">
+                <h4>🚀 Our Vision</h4>
+                <p>To be a leading educational institution that develops future leaders who contribute positively to society, uphold strong moral values, and excel in their chosen fields.</p>
+            </div>
+        </div>
+
+        <div class="goals-list">
+            <h4>Our Goals</h4>
+            <ul>
+                <li>To develop students' academic level in accordance with national and international standards</li>
+                <li>To reveal creative, intellectual, and social abilities of each student</li>
+                <li>To provide spiritual and moral education based on the heritage of Abai</li>
+                <li>To create a safe, comfortable, and motivating educational environment</li>
+                <li>To improve teachers' professional skills and implement modern pedagogical technologies</li>
+                <li>To encourage students toward lifelong learning and independent self-development</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects">
+        <div class="section-header">
+            <span class="section-tag">CURRICULUM</span>
+            <h2 class="section-title">Our Subjects</h2>
+            <p class="section-description">Comprehensive education across essential disciplines</p>
+        </div>
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="kazak.png" alt="Kazakh Language">
+                </div>
+                <h4>Kazakh Language</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="kazak adebieti.png" alt="Kazakh Literature">
+                </div>
+                <h4>Kazakh Literature</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="rus.png" alt="Russian Language">
+                </div>
+                <h4>Russian Language & Literature</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="matematika.png" alt="Mathematics">
+                </div>
+                <h4>Mathematics</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="fizika.png" alt="Physics">
+                </div>
+                <h4>Physics</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="himia.png" alt="Chemistry">
+                </div>
+                <h4>Chemistry</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="biologia.png" alt="Biology">
+                </div>
+                <h4>Biology</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="geografia.png" alt="Geography">
+                </div>
+                <h4>Geography</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="tarih.jpg" alt="History of Kazakhstan">
+                </div>
+                <h4>History of Kazakhstan</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="informatica.png" alt="Computer Science">
+                </div>
+                <h4>Computer Science</h4>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <img src="english.png" alt="English Language">
+                </div>
+                <h4>English Language</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section id="teachers">
+        <div class="section-header">
+            <span class="section-tag">OUR TEAM</span>
+            <h2 class="section-title">Meet Our Teachers</h2>
+            <p class="section-description">Dedicated professionals committed to student excellence</p>
+        </div>
+        <div class="teachers-grid">
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="director.png" alt="Akhmetov Nurbol">
+                </div>
+                <div class="teacher-info">
+                    <h4>Akhmetov Nurbol Zharylkassynovich</h4>
+                    <p>School Principal</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="turganys.png" alt="Kaldybayeva Turganys">
+                </div>
+                <div class="teacher-info">
+                    <h4>Kaldybayeva Turganys Madenovna</h4>
+                    <p>Deputy Principal for Academic Affairs</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="makhmud.png" alt="Sultanov Makhmud">
+                </div>
+                <div class="teacher-info">
+                    <h4>Sultanov Makhmud Vaisovich</h4>
+                    <p>Deputy Principal for Educational Affairs</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="sharapat.png" alt="Abilda Sharapat">
+                </div>
+                <div class="teacher-info">
+                    <h4>Abilda Sharapat</h4>
+                    <p>Deputy Principal for Specialized Education</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="kuralay.png" alt="Tureshova Kuralay">
+                </div>
+                <div class="teacher-info">
+                    <h4>Tureshova Kuralay Zhussupovna</h4>
+                    <p>Geography Teacher</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="dina.png" alt="Seilbekova Dina">
+                </div>
+                <div class="teacher-info">
+                    <h4>Seilbekova Dina Nagashbekovna</h4>
+                    <p>Chemistry Teacher</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="saule.png" alt="Asanbekova Saule">
+                </div>
+                <div class="teacher-info">
+                    <h4>Asanbekova Saule Erubaevna</h4>
+                    <p>Physics Teacher</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="saltanat.png" alt="Zhakhayeva Saltanat">
+                </div>
+                <div class="teacher-info">
+                    <h4>Zhakhayeva Saltanat Yeralievna</h4>
+                    <p>Russian Language and Literature Teacher</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="zhuldyz.png" alt="Uspangaliyeva Zhuldyz">
+                </div>
+                <div class="teacher-info">
+                    <h4>Uspangaliyeva Zhuldyz Sarsenbaevna</h4>
+                    <p>Computer Science Teacher</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="qarlygash.png" alt="Kanaeva Karlygash">
+                </div>
+                <div class="teacher-info">
+                    <h4>Kanaeva Karlygash Utegenovna</h4>
+                    <p>English Teacher</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="dariga.png" alt="Berdibekova Darikha">
+                </div>
+                <div class="teacher-info">
+                    <h4>Berdibekova Darikha Tursynbaevna</h4>
+                    <p>History Teacher</p>
+                </div>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-photo">
+                    <img src="maksat.png" alt="Kadyrov Maksat">
+                </div>
+                <div class="teacher-info">
+                    <h4>Kadyrov Maksat Imanberdievich</h4>
+                    <p>Physical Education Teacher</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section id="admissions">
+        <div class="section-header">
+            <span class="section-tag">JOIN US</span>
+            <h2 class="section-title">Admissions</h2>
+            <p class="section-description">Your pathway to excellence starts here</p>
+        </div>
+        <div class="admissions-content">
+            <div class="admission-step">
+                <h3><span class="step-number">1</span> Admission Requirements</h3>
+                <ul>
+                    <li>Students of appropriate school age are accepted (for example, 6–7 years old for Grade 1)</li>
+                    <li>Copy of birth certificate</li>
+                    <li>Medical certificate for school enrollment</li>
+                    <li>Proof of residential address</li>
+                </ul>
+            </div>
+            <div class="admission-step">
+                <h3><span class="step-number">2</span> Admission Periods</h3>
+                <ul>
+                    <li>November–May: Preliminary applications for Grade 1</li>
+                    <li>June–July: Transfer admissions for other grades</li>
+                </ul>
+            </div>
+            <div class="admission-step">
+                <h3><span class="step-number">3</span> How to Apply</h3>
+                <ul>
+                    <li>Submit an online application (contact school for link)</li>
+                    <li>Apply in person at the school</li>
+                    <li>Contact phone numbers: +7 725 337 6414</li>
+                </ul>
+            </div>
+            <div class="admission-step">
+                <h3><span class="step-number">4</span> Special Cases</h3>
+                <p style="padding-left: 3rem; color: var(--dark-text); line-height: 1.8;">Admission of foreign students or students arriving from other cities is considered individually. Additional information can be obtained from the admissions office.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>We're here to answer your questions and welcome you to our school community.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <p>+7 725 337 6414</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:n31_abai_int@mail.ru" style="color: var(--white); text-decoration: underline;">n31_abai_int@mail.ru</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h4>Address</h4>
+                            <p>Turkestan Region, Turkestan City<br>Abai Street, 159<br>"Bekzat" microdistrict</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-map">
+                <p style="opacity: 0.8; text-align: center;">📍 School Location Map<br><small>Abai Street №159, Turkestan City</small></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Abai Secondary School №31. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#teachers">Teachers</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.85rem;">Educating minds, building character, inspiring excellence</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling with offset for sticky header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation to elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards for
